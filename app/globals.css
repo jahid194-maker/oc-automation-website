@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --navy: #0A0F1E;
+  --navy-mid: #0D1526;
+  --navy-light: #162035;
+  --navy-card: #1A2744;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--navy);
+  color: #F1F5F9;
+  font-family: var(--font-geist-sans), 'Inter', system-ui, sans-serif;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
+  50%       { box-shadow: 0 0 0 12px rgba(201,168,76,0); }
+}
+
+.marquee-track { animation: marquee 30s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+.fade-in-up { animation: fadeInUp 0.6s ease both; }
+.pulse-gold { animation: pulse-gold 2s ease-in-out infinite; }
+
+.gold-gradient { background: linear-gradient(135deg, var(--gold), var(--gold-light)); }
+.navy-gradient { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%); }
+.card-glow:hover { box-shadow: 0 0 32px rgba(201,168,76,0.12); }
+
+.gold-border-l { border-left: 3px solid var(--gold); }
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 2px rgba(201,168,76,0.2);
 }
